@@ -1,0 +1,8 @@
+# Windows build artifacts and local database are not part of the Linux image
+*.exe
+*.db
+*.db-shm
+*.db-wal
+*.o
+.git
+.vscode
