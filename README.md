@@ -233,3 +233,7 @@ O terminal do Codespace será o terminal interativo do sistema. O volume fica no
 - A imagem Linux é compilada no estágio de build; o `estoque.exe` do Windows não é usado.
 - O banco de dados local `estoque.db` do ZIP é ignorado pelo Docker build. Um volume novo inicializa um banco independente.
 - Para copiar o banco para fora do container/volume, use uma estratégia de backup/exportação SQLite; não compartilhe simultaneamente o mesmo arquivo SQLite por múltiplas máquinas via volume Docker.
+
+<img width="1600" height="418" alt="image" src="https://github.com/user-attachments/assets/90d9573c-bdde-4bf7-8079-ed22edd6299c" />
+
+<img width="1426" height="927" alt="image" src="https://github.com/user-attachments/assets/64b990e3-dec6-451e-b7a7-bdfe85b70c16" />
