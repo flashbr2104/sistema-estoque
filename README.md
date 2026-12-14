@@ -159,70 +159,78 @@ Ou simplesmente rode de novo o `estoque.exe` (ele recria as tabelas vazias + usu
                 ↓
             estoque.db  ← arquivo compartilhavel
 ```
-Instalação do Docker
+🐳 Instalação do Docker
 
-Antes de executar o sistema de estoque utilizando Docker, é necessário instalar o Docker na máquina.
+Para executar o Sistema de Estoque com SQLite utilizando Docker, é necessário instalar e configurar o Docker em sua máquina.
 
-O Docker permite executar a aplicação em um ambiente isolado, sem precisar configurar manualmente todas as dependências do projeto.
+O Docker permite executar a aplicação em um ambiente isolado, facilitando a instalação, execução e distribuição do sistema, sem a necessidade de configurar manualmente todas as dependências.
 
-1. Instalação no Windows
+Neste tutorial, apresentamos o processo de instalação para Windows e Linux (Ubuntu).
 
-Para usuários do Windows, recomendamos instalar o Docker Desktop, que já inclui o Docker Engine e o Docker Compose.
+📌 1. Instalação no Windows
 
-Passo 1 — Verificar os requisitos
+Para usuários do Windows, recomendamos o Docker Desktop, ferramenta oficial que disponibiliza o Docker Engine e permite gerenciar containers por meio de uma interface gráfica.
 
-Windows 10 ou Windows 11 compatível com WSL 2.
-Virtualização habilitada na BIOS/UEFI.
-WSL 2 instalado e atualizado.
-Permissões de administrador para realizar a instalação.
+1.1. Acessar o site oficial
 
-Passo 2 — Baixar o Docker Desktop
+Primeiramente, acesse o site oficial do Docker:
 
-Acesse o site oficial: https://www.docker.com/products/docker-desktop/
-Clique em Download Docker Desktop.
-Selecione a versão para Windows.
-Execute o instalador baixado.
+🔗 Download do Docker Desktop
 
-Passo 3 — Instalar o Docker Desktop
+Selecione a opção de download para Windows.
 
-Abra o instalador.
-Mantenha habilitada a opção de utilizar o backend WSL 2, caso esteja disponível.
-Conclua a instalação.
-Reinicie o computador, se solicitado.
+!Site oficial do Docker
 
-Passo 4 — Iniciar o Docker
+1.2. Baixar o instalador
+
+Após acessar o site, clique em Download Docker Desktop e aguarde o download do instalador.
+
+!Download do Docker
+
+1.3. Instalar o Docker Desktop
+
+Execute o arquivo baixado e siga as instruções apresentadas pelo instalador.
+
+Mantenha habilitada a opção de utilizar o WSL 2 como backend, caso esteja disponível.
+Aguarde a conclusão da instalação.
+Reinicie o computador, caso seja solicitado.
+
+!Instalação do Docker
+
+1.4. Iniciar o Docker Desktop
+
+Após a instalação:
 
 Abra o Docker Desktop pelo menu Iniciar.
-Aguarde até que o Docker indique que está em execução.
-Caso seja solicitado, conclua a configuração do WSL 2.
+Aguarde a inicialização do Docker Engine.
+Verifique se o Docker está em execução.
 
-Se o WSL 2 ainda não estiver instalado, abra o PowerShell como administrador e execute:
+!Docker Desktop em execução
 
+Importante: caso o WSL 2 ainda não esteja instalado, abra o PowerShell como administrador e execute:
 powershell
 wsl --install
 
 
-Reinicie o computador após a instalação, se necessário.
+Após a instalação, reinicie o computador, se necessário.
 
-2. Instalação no Linux (Ubuntu)
+🐧 2. Instalação no Linux (Ubuntu)
 
-Para usuários do Ubuntu, é possível instalar o Docker Engine diretamente pelo terminal.
+Para usuários do Ubuntu, é possível instalar o Docker Engine diretamente pelo terminal, utilizando o repositório oficial do Docker.
 
-Passo 1 — Atualizar os pacotes
+2.1. Atualizar os pacotes do sistema
+
+Abra o terminal e execute:
 
 bash
 sudo apt update
 sudo apt upgrade -y
 
-
-Passo 2 — Instalar as dependências
-
+2.2. Instalar as dependências
 bash
 sudo apt install ca-certificates curl -y
 
-
-Passo 3 — Adicionar a chave oficial do Docker
-
+2.3. Adicionar a chave oficial do Docker
 bash
 sudo install -m 0755 -d /etc/apt/keyrings
 
@@ -231,35 +239,32 @@ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
 
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-
-Passo 4 — Adicionar o repositório oficial
-
+2.4. Adicionar o repositório oficial
 bash
 echo \
 "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
 $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
 sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
-
-Passo 5 — Instalar o Docker Engine
-
+2.5. Instalar o Docker Engine
 bash
 sudo apt update
 
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 
+2.6. Testar a instalação
 
-Passo 6 — Testar a instalação
+Execute o comando:
 
 bash
 sudo docker run hello-world
 
 
-Se aparecer uma mensagem informando que a instalação foi realizada com sucesso, o Docker está funcionando.
+Se aparecer a mensagem de confirmação do Docker, a instalação foi concluída com sucesso.
 
-3. Verificar se o Docker foi instalado corretamente
+✅ 3. Verificar a instalação
 
-Independentemente do sistema operacional, abra um terminal e execute:
+Para confirmar que o Docker está instalado corretamente, abra o terminal e execute:
 
 bash
 docker --version
@@ -271,21 +276,11 @@ bash
 docker run hello-world
 
 
-O primeiro comando verifica a versão instalada. O segundo executa um container de teste para confirmar que o Docker está funcionando.
+O primeiro comando apresenta a versão instalada do Docker. O segundo executa um container de teste para verificar se o ambiente está funcionando.
 
-4. Pronto!
+!Docker funcionando corretamente
 
-Após instalar e iniciar o Docker, você já pode seguir para a próxima seção deste README:
-
-Executar com Docker (RFN07)
-
-Nela estão disponíveis os comandos para construir a imagem do sistema de estoque, executar o container e manter os dados do SQLite utilizando volumes persistentes.
-
-Documentação oficial:
-
-Docker Desktop: https://docs.docker.com/desktop/
-Docker Engine: https://docs.docker.com/engine/install/ubuntu/
-
+🎉
 ## Executar com Docker (RFN07)
 
 O projeto possui `Dockerfile` para compilar o código C e SQLite em uma imagem Linux. O banco `estoque.db` **não é embutido na imagem**: ele é criado no primeiro uso e mantido em um volume persistente.
