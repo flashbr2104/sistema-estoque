@@ -159,128 +159,138 @@ Ou simplesmente rode de novo o `estoque.exe` (ele recria as tabelas vazias + usu
                 ↓
             estoque.db  ← arquivo compartilhavel
 ```
-🐳 Instalação do Docker
 
-Para executar o Sistema de Estoque com SQLite utilizando Docker, é necessário instalar e configurar o Docker em sua máquina.
+## 🐳 **Instalação do Docker**
 
-O Docker permite executar a aplicação em um ambiente isolado, facilitando a instalação, execução e distribuição do sistema, sem a necessidade de configurar manualmente todas as dependências.
+Para executar o **Sistema de Estoque com SQLite** utilizando Docker, é necessário instalar e configurar o Docker em sua máquina.
 
-Neste tutorial, apresentamos o processo de instalação para Windows e Linux (Ubuntu).
+### 📌 **1. Instalação no Windows**
 
-📌 1. Instalação no Windows
+Para usuários do Windows, recomendamos o **Docker Desktop**.
 
-Para usuários do Windows, recomendamos o Docker Desktop, ferramenta oficial que disponibiliza o Docker Engine e permite gerenciar containers por meio de uma interface gráfica.
+#### **1.1. Acessar o site oficial**
 
-1.1. Acessar o site oficial
+Acesse o site oficial:
 
-Primeiramente, acesse o site oficial do Docker:
+🔗 **[Download do Docker Desktop](https://www.docker.com/products/docker-desktop/)**
 
-🔗 Download do Docker Desktop
+![Site oficial do Docker](imagens/docker/01-site-docker.png)
 
-Selecione a opção de download para Windows.
+#### **1.2. Baixar o instalador**
 
-!Site oficial do Docker
+Clique em **Download Docker Desktop** e aguarde o download.
 
-1.2. Baixar o instalador
+![Download do Docker](imagens/docker/02-download-docker.png)
 
-Após acessar o site, clique em Download Docker Desktop e aguarde o download do instalador.
+#### **1.3. Instalar o Docker Desktop**
 
-!Download do Docker
+Execute o instalador e siga as instruções.
 
-1.3. Instalar o Docker Desktop
+- Mantenha habilitada a opção **WSL 2**.
+- Aguarde a instalação.
+- Reinicie o computador, se solicitado.
 
-Execute o arquivo baixado e siga as instruções apresentadas pelo instalador.
+![Instalação do Docker](imagens/docker/03-instalacao.png)
 
-Mantenha habilitada a opção de utilizar o WSL 2 como backend, caso esteja disponível.
-Aguarde a conclusão da instalação.
-Reinicie o computador, caso seja solicitado.
+#### **1.4. Iniciar o Docker Desktop**
 
-!Instalação do Docker
+1. Abra o **Docker Desktop**.
+2. Aguarde a inicialização.
+3. Verifique se está em execução.
 
-1.4. Iniciar o Docker Desktop
+![Docker Desktop em execução](imagens/docker/04-docker-desktop.png)
 
-Após a instalação:
+> **Importante:** caso o WSL 2 não esteja instalado, execute no PowerShell como administrador:
 
-Abra o Docker Desktop pelo menu Iniciar.
-Aguarde a inicialização do Docker Engine.
-Verifique se o Docker está em execução.
-
-!Docker Desktop em execução
-
-Importante: caso o WSL 2 ainda não esteja instalado, abra o PowerShell como administrador e execute:
-powershell
+```powershell
 wsl --install
+```
 
+---
 
-Após a instalação, reinicie o computador, se necessário.
+### 🐧 **2. Instalação no Linux (Ubuntu)**
 
-🐧 2. Instalação no Linux (Ubuntu)
+#### **2.1. Atualizar os pacotes**
 
-Para usuários do Ubuntu, é possível instalar o Docker Engine diretamente pelo terminal, utilizando o repositório oficial do Docker.
-
-2.1. Atualizar os pacotes do sistema
-
-Abra o terminal e execute:
-
-bash
+```bash
 sudo apt update
 sudo apt upgrade -y
+```
 
-2.2. Instalar as dependências
-bash
+#### **2.2. Instalar dependências**
+
+```bash
 sudo apt install ca-certificates curl -y
+```
 
-2.3. Adicionar a chave oficial do Docker
-bash
+#### **2.3. Adicionar a chave oficial do Docker**
+
+```bash
 sudo install -m 0755 -d /etc/apt/keyrings
 
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
 -o /etc/apt/keyrings/docker.asc
 
 sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
 
-2.4. Adicionar o repositório oficial
-bash
+#### **2.4. Adicionar o repositório oficial**
+
+```bash
 echo \
 "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
 $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
 sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
 
-2.5. Instalar o Docker Engine
-bash
+#### **2.5. Instalar o Docker Engine**
+
+```bash
 sudo apt update
 
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+```
 
-2.6. Testar a instalação
+#### **2.6. Testar a instalação**
 
-Execute o comando:
-
-bash
+```bash
 sudo docker run hello-world
+```
 
+---
 
-Se aparecer a mensagem de confirmação do Docker, a instalação foi concluída com sucesso.
+### ✅ **3. Verificar a instalação**
 
-✅ 3. Verificar a instalação
+Execute:
 
-Para confirmar que o Docker está instalado corretamente, abra o terminal e execute:
-
-bash
+```bash
 docker --version
+```
 
+Em seguida:
 
-Em seguida, execute:
-
-bash
+```bash
 docker run hello-world
+```
 
+![Docker funcionando corretamente](imagens/docker/05-docker-funcionando.png)
 
-O primeiro comando apresenta a versão instalada do Docker. O segundo executa um container de teste para verificar se o ambiente está funcionando.
+---
 
-!Docker funcionando corretamente
+### 🎉 **4. Instalação concluída!**
 
-🎉
+Pronto! Agora o Docker está instalado e preparado para executar o **Sistema de Estoque com SQLite**.
+
+**Próximo passo:** acesse a seção [Executar com Docker (RFN07)](#executar-com-docker-rfn07).
+
+---
+
+### 📚 **Documentação oficial**
+
+- **[Docker Desktop — Documentação oficial](https://docs.docker.com/desktop/)**
+- **[Docker Engine — Instalação no Ubuntu](https://docs.docker.com/engine/install/ubuntu/)**
+- **[WSL — Documentação da Microsoft](https://learn.microsoft.com/pt-br/windows/wsl/)**
+
 ## Executar com Docker (RFN07)
 
 O projeto possui `Dockerfile` para compilar o código C e SQLite em uma imagem Linux. O banco `estoque.db` **não é embutido na imagem**: ele é criado no primeiro uso e mantido em um volume persistente.
